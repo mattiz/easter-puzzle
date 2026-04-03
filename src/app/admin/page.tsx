@@ -123,6 +123,24 @@ export default function AdminPage() {
           </div>
         </div>
 
+        {/* Reset */}
+        <div className="bg-white rounded-2xl shadow-lg p-6">
+          <h2 className="text-xl font-semibold mb-2">Tilbakestill</h2>
+          <p className="text-sm text-gray-500 mb-4">
+            Nullstiller all fremgang og lar barna starte på nytt.
+          </p>
+          <button
+            onClick={async () => {
+              if (!confirm("Er du sikker? All fremgang vil bli slettet.")) return;
+              await fetch("/api/admin/reset", { method: "POST" });
+              fetchData();
+            }}
+            className="h-10 px-6 bg-red-500 text-white font-semibold rounded-lg hover:bg-red-600 transition-colors"
+          >
+            Start på nytt
+          </button>
+        </div>
+
         {/* Pending approvals */}
         {pendingSubmissions.length > 0 && (
           <div className="bg-white rounded-2xl shadow-lg p-6">
