@@ -11,6 +11,20 @@ export async function POST(request: NextRequest) {
 
   const supabase = createServiceClient();
 
+  // List and delete all photos in storage
+  const { data: children } = await supabase.from("children").select("id");
+  if (children) {
+    for (const child of children) {
+      const { data: files } = await supabase.storage
+        .from("photos")
+        .list(child.id);
+      if (files && files.length > 0) {
+        const paths = files.map((f) => `${child.id}/${f.name}`);
+        await supabase.storage.from("photos").remove(paths);
+      }
+    }
+  }
+
   await Promise.all([
     supabase.from("submissions").delete().neq("id", "00000000-0000-0000-0000-000000000000"),
     supabase.from("children").update({ current_step: 0, profile_photo_url: null }).neq("id", "00000000-0000-0000-0000-000000000000"),
