@@ -18,14 +18,14 @@ export default function ProgressBar({ currentStep }: ProgressBarProps) {
           <div key={task.step} className="flex items-center">
             <div
               className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold border-2 transition-colors ${
-                isCompleted
+                isCompleted || (isCurrent && task.type === "completion")
                   ? "bg-green-200 border-green-500 text-green-700"
                   : isCurrent
                     ? "bg-white border-purple-500 text-purple-700"
                     : "bg-white border-dashed border-gray-300 text-gray-400"
               }`}
             >
-              {i + 1}
+              {task.type === "completion" ? <span className="text-lg">🏁</span> : i + 1}
             </div>
             {i < TASKS.length - 1 && (
               <div
