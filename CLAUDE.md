@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **Påskerebus** — A web-based Easter puzzle/hunt for 3 children (ages 11, 10, 7). Children log in with their first name and a 4-digit PIN, then complete sequential tasks together. All children must finish a task before anyone can advance to the next one. Parents monitor and approve submissions via an admin portal.
 
-Full spec with wireframes: `SPECS.md`
+Full spec with wireframes: `docs/SPECS.md`
 
 ## Tech Stack
 
