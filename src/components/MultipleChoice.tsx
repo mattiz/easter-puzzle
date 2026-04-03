@@ -11,10 +11,27 @@ interface MultipleChoiceProps {
 
 export default function MultipleChoice({ task, onSubmit, submitting }: MultipleChoiceProps) {
   const [selected, setSelected] = useState<string | null>(null);
+  const [wrong, setWrong] = useState(false);
+
+  function handleSubmit() {
+    if (!selected) return;
+    if (task.correctAnswer && selected !== task.correctAnswer) {
+      setWrong(true);
+      setSelected(null);
+      return;
+    }
+    onSubmit(selected);
+  }
 
   return (
     <div className="space-y-6">
       <p className="text-lg text-gray-700">{task.description}</p>
+
+      {wrong && (
+        <p className="text-red-500 text-center font-medium">
+          Feil svar! Prøv igjen.
+        </p>
+      )}
 
       <div className="space-y-3">
         {task.options?.map((option) => (
@@ -31,7 +48,7 @@ export default function MultipleChoice({ task, onSubmit, submitting }: MultipleC
               name="answer"
               value={option}
               checked={selected === option}
-              onChange={() => setSelected(option)}
+              onChange={() => { setSelected(option); setWrong(false); }}
               className="w-5 h-5 text-purple-600"
             />
             <span className="text-lg">{option}</span>
@@ -40,7 +57,7 @@ export default function MultipleChoice({ task, onSubmit, submitting }: MultipleC
       </div>
 
       <button
-        onClick={() => selected && onSubmit(selected)}
+        onClick={handleSubmit}
         disabled={!selected || submitting}
         className="w-full h-12 bg-purple-600 text-white text-lg font-semibold rounded-lg hover:bg-purple-700 disabled:opacity-50 transition-colors"
       >

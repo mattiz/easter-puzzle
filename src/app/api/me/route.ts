@@ -26,8 +26,20 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: "Fant ikke bruker" }, { status: 404 });
   }
 
+  const groupStep = groupRes.data?.current_step ?? 0;
+
+  // Check if there's a pending submission for the current group step
+  const { data: pendingSub } = await supabase
+    .from("submissions")
+    .select("id")
+    .eq("child_id", childId)
+    .eq("step", groupStep)
+    .eq("status", "pending")
+    .single();
+
   return NextResponse.json({
     child: childRes.data,
-    groupStep: groupRes.data?.current_step ?? 0,
+    groupStep,
+    hasPendingSubmission: !!pendingSub,
   });
 }

@@ -37,6 +37,7 @@ export const TASKS: Task[] = [
     title: "Oppgave",
     description:
       "Dette er en side der barna må gjøre en eller annen oppgave hvor de får et svar som de kan legge inn i tekstfeltet nedenfor.",
+    requiresApproval: true,
   },
   {
     step: 3,

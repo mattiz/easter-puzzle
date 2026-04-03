@@ -22,6 +22,7 @@ export default function PlayPage() {
   const [groupStep, setGroupStep] = useState(0);
   const [submittedStep, setSubmittedStep] = useState(false);
   const [pendingApproval, setPendingApproval] = useState(false);
+  const [rejected, setRejected] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [loading, setLoading] = useState(true);
   const router = useRouter();
@@ -81,6 +82,7 @@ export default function PlayPage() {
           const old = payload.old as { child_id?: string };
           if (old.child_id === childId) {
             setPendingApproval(false);
+            setRejected(true);
           }
         }
       )
@@ -98,6 +100,10 @@ export default function PlayPage() {
         setPendingApproval(false);
         setCurrentStep(data.child.current_step);
         setGroupStep(data.groupStep);
+      } else if (!data.hasPendingSubmission) {
+        // Rejected — submission was deleted
+        setPendingApproval(false);
+        setRejected(true);
       }
     }, 3000);
 
@@ -143,6 +149,7 @@ export default function PlayPage() {
   }
 
   async function handleSubmit(answer?: string, photo?: File) {
+    setRejected(false);
     setSubmitting(true);
     const formData = new FormData();
     formData.append("step", String(groupStep));
@@ -249,6 +256,12 @@ export default function PlayPage() {
           <h2 className="text-2xl font-bold text-purple-700 mb-4">
             {task.title}
           </h2>
+
+          {rejected && (
+            <div className="mb-4 p-4 bg-red-50 border-2 border-red-200 rounded-lg text-center">
+              <p className="text-red-600 font-medium">Påskeharen godkjente ikke svaret ditt. Prøv igjen!</p>
+            </div>
+          )}
 
           {task.type === "multiple-choice" && (
             <MultipleChoice
