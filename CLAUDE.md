@@ -8,9 +8,40 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Full spec with wireframes: `SPECS.md`
 
-## Status
+## Tech Stack
 
-This project is in the specification phase. No tech stack, build system, or code has been established yet. The wireframe images (`image.png` through `image-5.png`) show the intended UI.
+- **Frontend**: Next.js 16 (App Router) + TypeScript + Tailwind CSS
+- **Backend**: Supabase (local) — Postgres, Realtime, Storage
+- **Auth**: Custom cookie-based (not Supabase Auth) — child_id cookie for children, admin cookie for parents
+- **Runs locally** on local network (no cloud hosting)
+
+## Commands
+
+- `npm run dev` — Start dev server
+- `npm run build` — Build for production
+- `npx supabase start` — Start local Supabase (port 54421)
+- `npx supabase stop` — Stop local Supabase
+- `npx supabase db reset` — Reset DB and re-run migrations + seed
+
+## Architecture
+
+- **Task definitions**: `src/lib/tasks.ts` — All 6 puzzle steps are hardcoded here
+- **Supabase clients**: `src/lib/supabase.ts` — Browser client and service-role client
+- **DB schema**: `supabase/migrations/` — Tables: `children`, `submissions`, `group_progress`
+- **Seed data**: `supabase/seed.sql` — 3 children (Mats, Marie, Oda) with PINs
+
+### Key flows
+
+- **Submit answer**: `POST /api/submit` handles all task types, uploads photos to Supabase Storage, advances child progress, and checks if group can advance
+- **Realtime sync**: WaitingScreen subscribes to Supabase Realtime on `children` and `group_progress` tables
+- **Admin approval**: Photo-proof tasks require admin approval via `/admin` before child advances
+
+### Pages
+
+- `/` — Child login
+- `/play` — Main game (task rendering + waiting screen)
+- `/admin/login` — Admin password gate (password: `paske2026`)
+- `/admin` — Admin dashboard with progress overview and approval UI
 
 ## Key Requirements
 
