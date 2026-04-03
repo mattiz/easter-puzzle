@@ -24,6 +24,7 @@ export default function AdminPage() {
   const [children, setChildren] = useState<Child[]>([]);
   const [pendingSubmissions, setPendingSubmissions] = useState<Submission[]>([]);
   const [groupStep, setGroupStep] = useState(0);
+  const [cacheBust, setCacheBust] = useState(Date.now());
 
   async function fetchData() {
     const res = await fetch("/api/admin/status");
@@ -32,6 +33,7 @@ export default function AdminPage() {
     setChildren(data.children);
     setPendingSubmissions(data.pendingSubmissions);
     setGroupStep(data.groupStep);
+    setCacheBust(Date.now());
   }
 
   useEffect(() => {
@@ -70,7 +72,7 @@ export default function AdminPage() {
                 <div className="w-12 h-12 rounded-full border-2 border-gray-200 overflow-hidden flex items-center justify-center bg-white">
                   {child.profile_photo_url ? (
                     <img
-                      src={child.profile_photo_url}
+                      src={`${child.profile_photo_url}?t=${cacheBust}`}
                       alt={child.name}
                       className="w-full h-full object-cover"
                     />
@@ -145,7 +147,7 @@ export default function AdminPage() {
                   </div>
                   {sub.photo_url && (
                     <img
-                      src={sub.photo_url}
+                      src={`${sub.photo_url}?t=${cacheBust}`}
                       alt="Innsendt bilde"
                       className="w-full max-h-64 object-contain rounded-lg border"
                     />

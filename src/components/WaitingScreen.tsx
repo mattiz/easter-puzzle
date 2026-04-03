@@ -22,6 +22,7 @@ export default function WaitingScreen({
 }: WaitingScreenProps) {
   const [children, setChildren] = useState<Child[]>([]);
   const [groupStep, setGroupStep] = useState(currentStep);
+  const [cacheBust, setCacheBust] = useState(Date.now());
   const onAllDoneRef = useRef(onAllDone);
   onAllDoneRef.current = onAllDone;
 
@@ -31,6 +32,7 @@ export default function WaitingScreen({
     const data = await res.json();
     setChildren(data.children);
     setGroupStep(data.groupStep);
+    setCacheBust(Date.now());
     if (data.groupStep > currentStep) {
       onAllDoneRef.current();
     }
@@ -65,7 +67,7 @@ export default function WaitingScreen({
               >
                 {child.profile_photo_url ? (
                   <img
-                    src={child.profile_photo_url}
+                    src={`${child.profile_photo_url}?t=${cacheBust}`}
                     alt={child.name}
                     className="w-full h-full object-cover"
                   />
