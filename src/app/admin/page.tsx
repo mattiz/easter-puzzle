@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { createBrowserSupabaseClient } from "@/lib/supabase";
 import { TASKS } from "@/lib/tasks";
 
 interface Child {
@@ -27,35 +26,18 @@ export default function AdminPage() {
   const [groupStep, setGroupStep] = useState(0);
 
   async function fetchData() {
-    const supabase = createBrowserSupabaseClient();
-
-    const [childrenRes, submissionsRes, groupRes] = await Promise.all([
-      supabase.from("children").select("*").order("name"),
-      supabase
-        .from("submissions")
-        .select("*, children(name)")
-        .eq("status", "pending")
-        .order("created_at"),
-      supabase.from("group_progress").select("current_step").eq("id", 1).single(),
-    ]);
-
-    if (childrenRes.data) setChildren(childrenRes.data);
-    if (submissionsRes.data) setPendingSubmissions(submissionsRes.data as unknown as Submission[]);
-    if (groupRes.data) setGroupStep(groupRes.data.current_step);
+    const res = await fetch("/api/admin/status");
+    if (!res.ok) return;
+    const data = await res.json();
+    setChildren(data.children);
+    setPendingSubmissions(data.pendingSubmissions);
+    setGroupStep(data.groupStep);
   }
 
   useEffect(() => {
     fetchData();
-
-    const supabase = createBrowserSupabaseClient();
-    const channel = supabase
-      .channel("admin")
-      .on("postgres_changes", { event: "*", schema: "public", table: "children" }, () => fetchData())
-      .on("postgres_changes", { event: "*", schema: "public", table: "submissions" }, () => fetchData())
-      .on("postgres_changes", { event: "*", schema: "public", table: "group_progress" }, () => fetchData())
-      .subscribe();
-
-    return () => { supabase.removeChannel(channel); };
+    const interval = setInterval(fetchData, 2000);
+    return () => clearInterval(interval);
   }, []);
 
   async function handleApproval(submissionId: string, action: "approve" | "reject") {

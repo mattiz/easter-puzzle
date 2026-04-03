@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState, useCallback, useRef } from "react";
-import { createBrowserSupabaseClient } from "@/lib/supabase";
 
 interface Child {
   id: string;
@@ -27,46 +26,23 @@ export default function WaitingScreen({
   onAllDoneRef.current = onAllDone;
 
   const fetchState = useCallback(async () => {
-    const supabase = createBrowserSupabaseClient();
-    const [childrenRes, groupRes] = await Promise.all([
-      supabase.from("children").select("id, name, profile_photo_url, current_step"),
-      supabase.from("group_progress").select("current_step").eq("id", 1).single(),
-    ]);
-    if (childrenRes.data) setChildren(childrenRes.data);
-    if (groupRes.data) {
-      setGroupStep(groupRes.data.current_step);
-      // Auto-advance if group has progressed
-      if (groupRes.data.current_step > currentStep) {
-        onAllDoneRef.current();
-      }
+    const res = await fetch("/api/status");
+    if (!res.ok) return;
+    const data = await res.json();
+    setChildren(data.children);
+    setGroupStep(data.groupStep);
+    if (data.groupStep > currentStep) {
+      onAllDoneRef.current();
     }
   }, [currentStep]);
 
   useEffect(() => {
     fetchState();
 
-    const supabase = createBrowserSupabaseClient();
-
-    // Subscribe to realtime changes
-    const channel = supabase
-      .channel("waiting-screen")
-      .on(
-        "postgres_changes",
-        { event: "UPDATE", schema: "public", table: "children" },
-        () => { fetchState(); }
-      )
-      .on(
-        "postgres_changes",
-        { event: "UPDATE", schema: "public", table: "group_progress" },
-        () => { fetchState(); }
-      )
-      .subscribe();
-
-    // Polling fallback every 3 seconds
-    const interval = setInterval(fetchState, 3000);
+    // Poll every 2 seconds
+    const interval = setInterval(fetchState, 2000);
 
     return () => {
-      supabase.removeChannel(channel);
       clearInterval(interval);
     };
   }, [fetchState]);

@@ -53,10 +53,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const { data: urlData } = supabase.storage
-      .from("photos")
-      .getPublicUrl(path);
-    photoUrl = urlData.publicUrl;
+    photoUrl = `/api/photos/${path}`;
 
     // Update profile photo if this is the profile-photo step
     if (task.type === "profile-photo") {
