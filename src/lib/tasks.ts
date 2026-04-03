@@ -60,6 +60,6 @@ export const TASKS: Task[] = [
     type: "completion",
     title: "Ferdig!",
     description:
-      "Gratulerer! Dere har klart alle oppgavene. Her er kartet som viser hvor påskeegget er gjemt.",
+      "Gratulerer! Dere har klart alle oppgavene. Her er et hint som viser hvor påskeegget er gjemt.",
   },
 ];
