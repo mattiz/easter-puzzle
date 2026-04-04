@@ -56,3 +56,5 @@ Full spec with wireframes: `docs/SPECS.md`
 ## Git Conventions
 
 All commits should use a single-line message: `git commit -m "beskrivelse"`
+
+Before committing, always read modified files and review `git diff` to verify the actual content matches expectations. Never assume file contents based on context alone.

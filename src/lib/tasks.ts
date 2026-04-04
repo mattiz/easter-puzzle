@@ -51,7 +51,7 @@ export const TASKS: Task[] = [
     type: "photo-proof",
     title: "Påskekunst",
     description:
-      "Lag en påsketegning ute på gangveien. Ta et bilde av tegningen når du er ferdig.",
+      "Lag en påsketegning. Ta et bilde av tegningen når du er ferdig.",
     requiresApproval: true,
   },
   {
@@ -67,7 +67,7 @@ export const TASKS: Task[] = [
     type: "photo-proof",
     title: "Påsketur",
     description:
-      "Ta en runde rundt boligfeltet på sparkesykkel. Ta et bilde av deg selv når du er ferdig.",
+      "Gjør litt påsketrim i 10 minutter.Ta et bilde av deg selv når du er ferdig.",
     requiresApproval: true,
   },
   {
