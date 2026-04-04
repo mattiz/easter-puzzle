@@ -24,39 +24,54 @@ export const TASKS: Task[] = [
   },
   {
     step: 1,
-    type: "multiple-choice",
-    title: "Påskespørsmål",
+    type: "text-input",
+    title: "Påskenøtt",
     description:
-      "Dette er et spørsmål om påsken. Velg et av svaralternativene nedenfor.",
-    options: ["Svar nr 1", "Svar nr 2", "Svar nr 3"],
-    correctAnswer: "Svar nr 2",
+      "Hva heter faren til kyllingen?",
+    requiresApproval: true,
   },
   {
     step: 2,
     type: "text-input",
-    title: "Oppgave",
+    title: "Påskenøtt",
     description:
-      "Dette er en side der barna må gjøre en eller annen oppgave hvor de får et svar som de kan legge inn i tekstfeltet nedenfor.",
+      "Påskeharen har sendt et brev med en hemmelig beskjed. Hva er det? 📮",
+    requiresApproval: true,
+  },
+   {
+    step: 3,
+    type: "multiple-choice",
+    title: "Påskenøtt",
+    description: "Hvor gammel er bestefar Jostein?",
+    options: ["69 år", "66 år", "71 år"],
+    correctAnswer: "66 år",
+  },
+  {
+    step: 4,
+    type: "photo-proof",
+    title: "Påskekunst",
+    description:
+      "Lag en påsketegning ute på gangveien. Ta et bilde av tegningen når du er ferdig.",
     requiresApproval: true,
   },
   {
-    step: 3,
+    step: 5,
+    type: "text-input",
+    title: "Påskenøtt",
+    description:
+      "Hva er typisk påskemat i Norge?",
+    requiresApproval: true,
+  },
+  {
+    step: 6,
     type: "photo-proof",
-    title: "Sparkesykkel-oppgave",
+    title: "Påsketur",
     description:
       "Ta en runde rundt boligfeltet på sparkesykkel. Ta et bilde av deg selv når du er ferdig.",
     requiresApproval: true,
   },
   {
-    step: 4,
-    type: "multiple-choice",
-    title: "Enda et spørsmål",
-    description: "Enda et påskespørsmål. Velg riktig svar.",
-    options: ["Alternativ A", "Alternativ B", "Alternativ C"],
-    correctAnswer: "Alternativ B",
-  },
-  {
-    step: 5,
+    step: 7,
     type: "completion",
     title: "Ferdig!",
     description:
