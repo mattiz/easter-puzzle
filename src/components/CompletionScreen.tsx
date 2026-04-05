@@ -12,7 +12,7 @@ export default function CompletionScreen({ task }: CompletionScreenProps) {
       <p className="text-lg text-gray-700">{task.description}</p>
 
       <img
-        src="/goal.png"
+        src="/goal.jpg"
         alt="Mål"
         className="w-full rounded-lg border-2 border-gray-200"
       />

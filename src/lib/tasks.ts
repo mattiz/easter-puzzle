@@ -42,7 +42,7 @@ export const TASKS: Task[] = [
     step: 3,
     type: "multiple-choice",
     title: "Påskenøtt",
-    description: "Hvor gammel er bestefar Jostein?",
+    description: "Hvor gammel er bestefar?",
     options: ["69 år", "66 år", "71 år"],
     correctAnswer: "66 år",
   },
